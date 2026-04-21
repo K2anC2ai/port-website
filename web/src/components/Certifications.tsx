@@ -1,5 +1,5 @@
 import { certifications } from "@/data/profile";
-import { Award } from "lucide-react";
+import { Award, FileText } from "lucide-react";
 
 type Cert = {
   name: string;
@@ -7,6 +7,7 @@ type Cert = {
   date: string;
   id: string;
   note?: string;
+  pdf?: string;
 };
 
 export default function Certifications() {
@@ -37,8 +38,18 @@ export default function Certifications() {
                     </span>
                   )}
                 </div>
+                {c.pdf && (
+                  <a
+                    href={c.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-3 text-xs text-accent hover:underline"
+                  >
+                    <FileText size={12} /> View Certificate
+                  </a>
+                )}
                 {c.note && (
-                  <p className="text-xs text-gray-500 italic mt-3">
+                  <p className="text-xs text-gray-500 italic mt-2">
                     {c.note}{" "}
                     <a
                       href="#mindset"

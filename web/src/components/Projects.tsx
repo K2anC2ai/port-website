@@ -5,6 +5,8 @@ import { useState } from "react";
 import { projects } from "@/data/profile";
 import { ExternalLink, Package, FileText, Star, ChevronDown, Maximize2, X } from "lucide-react";
 import { GithubIcon } from "./icons";
+import NpmDownloads from "./NpmDownloads";
+import CodeWindow from "./CodeWindow";
 
 function linkIcon(label: string) {
   const l = label.toLowerCase();
@@ -305,7 +307,19 @@ export default function Projects() {
                         {techIcons[t] ?? null}{t}
                       </span>
                     ))}
+                    {p.title.includes("Chathai") && (
+                      <NpmDownloads pkg="chathai" />
+                    )}
                   </div>
+
+                  {p.title.includes("Chathai") && (
+                    <div className="mb-5">
+                      <div className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-2">
+                        Automation Sample — Generated Cypress Test
+                      </div>
+                      <CodeWindow />
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center gap-3">
                     {p.links.length > 0 && p.links.map(l => (

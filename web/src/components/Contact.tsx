@@ -1,6 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import { profile } from "@/data/profile";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { GithubIcon } from "./icons";
+import { Mail, MapPin, Phone, Download, Copy, Check } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "./icons";
 
 export default function Contact() {
   return (
@@ -22,12 +25,21 @@ export default function Contact() {
           label="Email"
           value={profile.email}
           href={`mailto:${profile.email}`}
+          copyValue={profile.email}
         />
         <ContactCard
           icon={<Phone size={20} />}
           label="Phone"
           value={profile.phone}
           href={`tel:${profile.phone}`}
+          copyValue={profile.phone}
+        />
+        <ContactCard
+          icon={<LinkedinIcon size={20} />}
+          label="LinkedIn"
+          value="khanchai-khamnong"
+          href={profile.linkedin}
+          external
         />
         <ContactCard
           icon={<GithubIcon size={20} />}
@@ -40,6 +52,14 @@ export default function Contact() {
           icon={<MapPin size={20} />}
           label="Location"
           value={profile.location}
+          copyValue={profile.location}
+        />
+        <ContactCard
+          icon={<Download size={20} />}
+          label="Resume / Portfolio"
+          value="Download PDF"
+          href={profile.resume}
+          download
         />
       </div>
     </section>
@@ -52,13 +72,29 @@ function ContactCard({
   value,
   href,
   external,
+  download,
+  copyValue,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   href?: string;
   external?: boolean;
+  download?: boolean;
+  copyValue?: string;
 }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!copyValue) return;
+    navigator.clipboard.writeText(copyValue).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
   const body = (
     <>
       <div className="shrink-0 w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
@@ -70,6 +106,19 @@ function ContactCard({
         </div>
         <div className="text-gray-200 truncate">{value}</div>
       </div>
+      {copyValue && (
+        <button
+          onClick={handleCopy}
+          className="shrink-0 p-1.5 rounded-md text-gray-500 hover:text-accent hover:bg-accent/10 transition-colors"
+          aria-label={`Copy ${label}`}
+        >
+          {copied ? (
+            <Check size={14} className="text-green-400" />
+          ) : (
+            <Copy size={14} />
+          )}
+        </button>
+      )}
     </>
   );
 
@@ -82,6 +131,7 @@ function ContactCard({
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
+        download={download || undefined}
         className={cls}
       >
         {body}

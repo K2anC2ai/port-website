@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, Mail, ExternalLink, Package, FileText } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
+import { ArrowDown, Mail, ExternalLink, Package, FileText, Download } from "lucide-react";
 import { GithubIcon } from "./icons";
 import { profile } from "@/data/profile";
 
@@ -16,11 +17,10 @@ export default function Hero() {
 
           {/* Left — main content */}
           <div className="flex-1 min-w-0">
-            <div className="font-mono text-accent text-sm mb-4 flex items-center gap-2">
-              <span className="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span>
-                Open to QA / Software Tester / Automation Tester roles ·{" "}
-                {profile.location}
+            <div className="mb-6">
+              <span className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-mono">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse flex-shrink-0" />
+                Available for hire · QA / Testing / Automation · {profile.location}
               </span>
             </div>
 
@@ -53,6 +53,14 @@ export default function Hero() {
                 View Projects
                 <ArrowDown size={16} />
               </a>
+              <a
+                href={profile.resume}
+                download
+                className="btn-primary"
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
               <a href={`mailto:${profile.email}`} className="btn-outline">
                 <Mail size={16} />
                 Contact Me
@@ -70,18 +78,15 @@ export default function Hero() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-xl">
               <Stat label="Certified" value="ISTQB CTFL" />
-              <Stat label="Industry XP" value="4 months" />
-              <Stat label="Test Cases" value="400+" />
+              <Stat label="Industry XP" target={4} suffix=" mo." />
+              <Stat label="Test Cases" target={400} suffix="+" />
               <Stat label="Test Types" value="Manual · Auto · API" />
             </div>
           </div>
 
           {/* Right — Chathai card */}
           <div className="lg:w-80 xl:w-96 flex-shrink-0">
-            <a
-              href="#projects"
-              className="block rounded-2xl border border-orange-500/30 bg-orange-500/5 hover:bg-orange-500/8 hover:border-orange-500/50 transition-all group p-6"
-            >
+            <div className="block rounded-2xl border border-orange-500/30 bg-orange-500/5 hover:border-orange-500/50 transition-all group p-6">
               <div className="text-xs font-mono text-accent uppercase tracking-widest mb-4">
                 Creator of
               </div>
@@ -131,20 +136,20 @@ export default function Hero() {
               </div>
 
               <div className="flex flex-wrap gap-4 text-sm">
-                <span className="inline-flex items-center gap-1.5 text-accent">
+                <a href="https://github.com/K2anC2ai/Chathai_OnDev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:underline">
                   <GithubIcon size={13} /> GitHub
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-accent">
+                </a>
+                <a href="https://www.npmjs.com/package/chathai" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:underline">
                   <Package size={13} /> NPM
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-accent">
+                </a>
+                <a href="https://docs.chathai.site" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:underline">
                   <FileText size={13} /> Docs
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-accent">
+                </a>
+                <a href="https://github.com/K2anC2ai/chathai-ui" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:underline">
                   <ExternalLink size={13} /> UI Repo
-                </span>
+                </a>
               </div>
-            </a>
+            </div>
           </div>
 
         </div>
@@ -157,13 +162,55 @@ export default function Hero() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({
+  label,
+  value,
+  target,
+  suffix = "",
+}: {
+  label: string;
+  value?: string;
+  target?: number;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(0);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (target === undefined) return;
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          observer.disconnect();
+          const duration = 1400;
+          const startTime = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setCount(Math.round(eased * target));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
   return (
-    <div className="card">
+    <div ref={ref} className="card">
       <div className="font-mono text-xs text-gray-500 uppercase tracking-wider mb-1">
         {label}
       </div>
-      <div className="text-xl font-bold text-accent">{value}</div>
+      <div className="text-xl font-bold text-accent">
+        {target !== undefined ? `${count}${suffix}` : value}
+      </div>
     </div>
   );
 }

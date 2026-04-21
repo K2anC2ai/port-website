@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Mail, Menu, X } from "lucide-react";
-import { GithubIcon } from "./icons";
+import { GithubIcon, LinkedinIcon } from "./icons";
 import { profile } from "@/data/profile";
 
 const links = [
@@ -53,6 +53,15 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-3">
           <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 text-gray-400 hover:text-accent transition-colors"
+            aria-label="LinkedIn"
+          >
+            <LinkedinIcon size={18} />
+          </a>
+          <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
@@ -92,6 +101,17 @@ export default function Navbar() {
                 {l.label}
               </a>
             ))}
+            <div className="flex items-center gap-4 pt-2 border-t border-border">
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent transition-colors" aria-label="LinkedIn">
+                <LinkedinIcon size={18} />
+              </a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-accent transition-colors" aria-label="GitHub">
+                <GithubIcon size={18} />
+              </a>
+              <a href={`mailto:${profile.email}`} className="text-gray-400 hover:text-accent transition-colors" aria-label="Email">
+                <Mail size={18} />
+              </a>
+            </div>
           </div>
         </div>
       )}

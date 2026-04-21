@@ -1,4 +1,5 @@
-import { Languages, Trophy, Target } from "lucide-react";
+import Image from "next/image";
+import { Languages, Trophy, Target, MapPin, GraduationCap } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export default function About() {
@@ -7,8 +8,39 @@ export default function About() {
       <div className="section-subtitle">01 / About</div>
       <h2 className="section-title">Who I Am</h2>
 
-      <div className="grid md:grid-cols-3 gap-8 mt-10">
-        <div className="md:col-span-2 space-y-4 text-gray-300 leading-relaxed">
+      {/* Top: photo left + bio right */}
+      <div className="grid md:grid-cols-5 gap-10 mt-10 items-start">
+
+        {/* Photo column */}
+        <div className="md:col-span-2 flex flex-col items-center md:items-start gap-4">
+          <div className="relative w-56 md:w-full rounded-2xl overflow-hidden ring-2 ring-accent/30 shadow-xl shadow-accent/10" style={{ aspectRatio: "3/4" }}>
+            <Image
+              src="/profile.png"
+              alt={profile.name}
+              fill
+              className="object-cover object-center"
+              priority
+            />
+            {/* Name overlay at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/80 to-transparent">
+              <div className="text-white font-bold text-lg leading-tight">{profile.name}</div>
+              <div className="text-accent text-xs font-mono mt-0.5">{profile.role}</div>
+            </div>
+          </div>
+
+          {/* Quick facts chips */}
+          <div className="flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full bg-card border border-border text-gray-300">
+              <GraduationCap size={12} className="text-accent" /> GPA {profile.gpa}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full bg-card border border-border text-gray-300">
+              <MapPin size={12} className="text-accent" /> {profile.location}
+            </span>
+          </div>
+        </div>
+
+        {/* Bio text column */}
+        <div className="md:col-span-3 space-y-4 text-gray-300 leading-relaxed">
           <p>
             I&apos;m a 4th-year IT student at{" "}
             <span className="text-accent">Burapha University</span>, majoring in{" "}
@@ -25,8 +57,7 @@ export default function About() {
             across Staging Re-Test, Change Request, and UAT phases. Now I&apos;m
             looking for my{" "}
             <span className="text-accent">
-              first full-time role in QA, Software Testing, or Automation
-              Testing
+              first full-time role in QA, Software Testing, or Automation Testing
             </span>
             .
           </p>
@@ -44,42 +75,43 @@ export default function About() {
             <span className="text-gray-200">NEUFFER</span> — testing e-commerce
             flows across desktop and mobile.
           </p>
-          <p className="text-gray-400 italic">
+          <p className="text-gray-400 italic border-l-2 border-accent/40 pl-4">
             I believe good testing starts with a mindset of curiosity, and good
             tools should empower every tester — not just the technical ones.
           </p>
         </div>
+      </div>
 
-        <div className="space-y-4">
-          <InfoCard
-            icon={<Target size={20} />}
-            title="Looking for"
-            lines={[
-              { primary: "QA Engineer" },
-              { primary: "Software Tester" },
-              { primary: "Automation Tester" },
-              { primary: "First full-time role · Fresh graduate" },
-            ]}
-          />
-          <InfoCard
-            icon={<Languages size={20} />}
-            title="Languages"
-            lines={[
-              { primary: "Thai", secondary: "Native" },
-              { primary: "English", secondary: `Business — TOEIC ${profile.toeic}` },
-            ]}
-          />
-          <InfoCard
-            icon={<Trophy size={20} />}
-            title="Highlights"
-            lines={[
-              { primary: "First-Class Honors candidate" },
-              { primary: "4-month QA intern at ICONEXT" },
-              { primary: "1st place tester ranking (Freelance)" },
-              { primary: "ISTQB CTFL v4.0 certified" },
-            ]}
-          />
-        </div>
+      {/* Bottom: 3 info cards full-width */}
+      <div className="grid sm:grid-cols-3 gap-4 mt-8">
+        <InfoCard
+          icon={<Target size={18} />}
+          title="Looking for"
+          lines={[
+            { primary: "QA Engineer" },
+            { primary: "Software Tester" },
+            { primary: "Automation Tester" },
+            { primary: "First full-time role · Fresh graduate" },
+          ]}
+        />
+        <InfoCard
+          icon={<Languages size={18} />}
+          title="Languages"
+          lines={[
+            { primary: "Thai", secondary: "Native" },
+            { primary: "English", secondary: `Business — TOEIC ${profile.toeic}` },
+          ]}
+        />
+        <InfoCard
+          icon={<Trophy size={18} />}
+          title="Highlights"
+          lines={[
+            { primary: "First-Class Honors candidate" },
+            { primary: "4-month QA intern at ICONEXT" },
+            { primary: "1st place tester ranking (Freelance)" },
+            { primary: "ISTQB CTFL v4.0 certified" },
+          ]}
+        />
       </div>
     </section>
   );
@@ -92,28 +124,19 @@ function InfoCard({
 }: {
   icon: React.ReactNode;
   title: string;
-  lines: { primary: string; secondary?: string; meta?: string }[];
+  lines: { primary: string; secondary?: string }[];
 }) {
   return (
     <div className="card">
       <div className="flex items-center gap-2 text-accent mb-3">
         {icon}
-        <h3 className="font-semibold text-sm uppercase tracking-wider">
-          {title}
-        </h3>
+        <h3 className="font-semibold text-xs uppercase tracking-wider">{title}</h3>
       </div>
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {lines.map((l, i) => (
           <div key={i} className="text-sm">
             <div className="text-gray-200 font-medium">{l.primary}</div>
-            {l.secondary && (
-              <div className="text-gray-400 text-xs">{l.secondary}</div>
-            )}
-            {l.meta && (
-              <div className="text-gray-500 text-xs font-mono mt-0.5">
-                {l.meta}
-              </div>
-            )}
+            {l.secondary && <div className="text-gray-400 text-xs mt-0.5">{l.secondary}</div>}
           </div>
         ))}
       </div>

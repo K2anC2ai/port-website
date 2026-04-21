@@ -9,6 +9,7 @@ import Education from "@/components/Education";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import FadeIn from "@/components/FadeIn";
 
 export default function Home() {
   return (
@@ -16,14 +17,14 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <QAMindset />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <Certifications />
-<Contact />
+        <FadeIn><About /></FadeIn>
+        <FadeIn><QAMindset /></FadeIn>
+        <FadeIn><Skills /></FadeIn>
+        <FadeIn><Projects /></FadeIn>
+        <FadeIn><Experience /></FadeIn>
+        <FadeIn><Education /></FadeIn>
+        <FadeIn><Certifications /></FadeIn>
+        <FadeIn><Contact /></FadeIn>
       </main>
       <Footer />
     </>
