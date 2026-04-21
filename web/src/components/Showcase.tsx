@@ -281,7 +281,7 @@ export default function Showcase() {
         <div className="section-subtitle">08 / Showcase</div>
         <h2 className="section-title">Project Deep-Dive</h2>
         <p className="text-gray-400 mb-10 max-w-2xl">
-          รายละเอียดเชิงลึกของแต่ละโปรเจค — กด "ดู PDF เต็ม" เพื่อดูรูปภาพและเอกสารจริง
+          รายละเอียดเชิงลึกของแต่ละโปรเจค — กด &ldquo;ดู PDF เต็ม&rdquo; เพื่อดูรูปภาพและเอกสารจริง
         </p>
 
         {/* Project tabs */}
