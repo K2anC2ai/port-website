@@ -13,7 +13,7 @@ export const profile = {
   location: "ระยอง, ประเทศไทย",
   github: "https://github.com/K2anC2ai",
   linkedin: "https://www.linkedin.com/in/khanchai-khamnong-b6bb06329/",
-  resume: "/docs/portfolio-package.pdf",
+  resume: "/docs/CV_Khanchai_Tester.pdf",
   gpa: "3.73",
   toeic: "735",
   university: "Burapha University",
